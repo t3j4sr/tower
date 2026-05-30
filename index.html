@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A.P.E.X. Parking Retrieval System (Tower of Hanoi)</title>
+  <!-- Google Fonts: Outfit & Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Top Cyber Banner -->
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="pulse-indicator"></span>
+        <div class="header-titles">
+          <h1>A.P.E.X. PARKING</h1>
+          <span class="sub-title">AUTOMATED RETRIEVAL GANTRY v4.2</span>
+        </div>
+      </div>
+      
+      <!-- Live Status Readouts -->
+      <div class="live-readouts">
+        <div class="readout-card">
+          <span class="label">SYSTEM STATE</span>
+          <span id="system-state-badge" class="value state-ready">STANDBY</span>
+        </div>
+        <div class="readout-card">
+          <span class="label">VIP VEHICLE</span>
+          <span id="vip-status-badge" class="value vip-locked">LOCKED</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      
+      <!-- Sidebar Control Terminal -->
+      <section class="control-panel glass-panel" aria-labelledby="controls-title">
+        <h2 id="controls-title" class="panel-title">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M21 9H3M21 15H3M12 3v18"/></svg>
+          SYSTEM INGESTION & CONTROLS
+        </h2>
+        
+        <div class="control-group">
+          <label for="car-count">DEPLOYMENT LOAD (CARS)</label>
+          <div class="select-container">
+            <select id="car-count">
+              <option value="3">3 Cars (Smart Pod, Hatchback, SUV)</option>
+              <option value="4" selected>4 Cars (Adds Cyber-Sedan)</option>
+              <option value="5">5 Cars (Adds Freight Truck)</option>
+              <option value="6">6 Cars (Adds Hyper-Limo)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="control-group">
+          <span class="control-label">INTELLIGENT RUNTIME CONTROLS</span>
+          <div class="action-grid">
+            <button id="btn-manual" class="btn btn-secondary active-mode" title="Switch to manual interactive mode">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15V9m-4 9v-6M10 20v-9M6 16v-3"/></svg>
+              MANUAL PLAY
+            </button>
+            <button id="btn-auto" class="btn btn-primary" title="Launch Tower of Hanoi Auto-Solver">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              AUTO-SOLVE
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group simulation-only hidden">
+          <div class="flex-justify">
+            <label for="speed-slider">GANTRY SPEED</label>
+            <span id="speed-value" class="highlight">1.0x</span>
+          </div>
+          <input type="range" id="speed-slider" min="0.5" max="3" step="0.5" value="1.0">
+          
+          <div class="sim-actions-grid">
+            <button id="btn-pause" class="btn btn-tertiary" disabled title="Pause autonomous elevator">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              PAUSE
+            </button>
+            <button id="btn-step" class="btn btn-tertiary" disabled title="Perform a single retrieval step">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+              STEP
+            </button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="control-group">
+          <div class="action-grid-full">
+            <button id="btn-reset" class="btn btn-danger">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              RESET STACK / REDEPLOY
+            </button>
+          </div>
+        </div>
+
+        <div class="system-toggles">
+          <button id="btn-sound" class="toggle-btn" aria-label="Toggle Sound Effects">
+            <svg id="sound-icon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+            <span>AUDIO ON</span>
+          </button>
+          
+          <button id="btn-manual-modal" class="toggle-btn" aria-label="Open Operations Manual">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/>
+            </svg>
+            <span>OPERATING MANUAL</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Central Visual Tower Bay -->
+      <section class="visualizer-panel glass-panel" aria-label="Gantry Elevator Tower Visualizer">
+        <!-- Visual Overhead Gantry Crane & Elevator System -->
+        <div class="gantry-system">
+          <div class="gantry-rail"></div>
+          <!-- Crane Overhead Unit -->
+          <div id="crane-carrier" class="crane-carrier" style="left: 16.66%;">
+            <div class="crane-winch"></div>
+            <!-- Cable that extends downward -->
+            <div id="crane-cable" class="crane-cable" style="height: 0px;"></div>
+            <!-- Claw Crane Head -->
+            <div id="crane-claw" class="crane-claw" style="top: 0px;">
+              <div class="claw-arm claw-left"></div>
+              <div class="claw-bar"></div>
+              <div class="claw-arm claw-right"></div>
+              <!-- Slot where car is nested when picked up -->
+              <div id="crane-payload" class="crane-payload"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- The Three Towers -->
+        <div class="towers-container">
+          <!-- Tower A -->
+          <div class="tower" id="tower-a" data-index="0" role="button" tabindex="0" aria-label="Tower Alpha">
+            <div class="tower-base-label">TOWER ALPHA</div>
+            <div class="tower-pillar"></div>
+            <div class="car-slot-container"></div>
+            <div class="tower-indicator">SELECT SOURCE</div>
+          </div>
+          <!-- Tower B -->
+          <div class="tower" id="tower-b" data-index="1" role="button" tabindex="0" aria-label="Tower Beta">
+            <div class="tower-base-label">TOWER BETA</div>
+            <div class="tower-pillar"></div>
+            <div class="car-slot-container"></div>
+            <div class="tower-indicator">SELECT SOURCE</div>
+          </div>
+          <!-- Tower C -->
+          <div class="tower" id="tower-c" data-index="2" role="button" tabindex="0" aria-label="Tower Gamma">
+            <div class="tower-base-label">TOWER GAMMA (EXIT)</div>
+            <div class="tower-pillar"></div>
+            <div class="car-slot-container"></div>
+            <div class="tower-indicator">SELECT SOURCE</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sidebar telemetry and analytics -->
+      <section class="telemetry-panel glass-panel" aria-labelledby="telemetry-title">
+        <h2 id="telemetry-title" class="panel-title">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          SYSTEM TELEMETRY
+        </h2>
+
+        <!-- Stats Section -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="m-label">OPERATING TIMER</span>
+            <span id="timer-display" class="m-value monospace glow-blue">00:00.00</span>
+          </div>
+          <div class="metric-card">
+            <span class="m-label">ELEVATOR MOVES</span>
+            <span class="m-value monospace"><span id="moves-count" class="glow-amber">0</span><span class="m-slash">/</span><span id="optimal-moves" class="dim">15</span></span>
+          </div>
+          <div class="metric-card">
+            <span class="m-label">SYSTEM EFFICIENCY</span>
+            <span id="efficiency-display" class="m-value monospace glow-green">100%</span>
+          </div>
+          <div class="metric-card">
+            <span class="m-label">CURRENT ENERGY</span>
+            <span id="energy-rating" class="m-value monospace glow-cyan">NOMINAL</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="log-section">
+          <div class="log-header">
+            <span>LIVE CONSOLE DIAGNOSTICS</span>
+            <span class="terminal-pulse"></span>
+          </div>
+          <div id="terminal-output" class="terminal-output monospace">
+            <!-- Populated via Javascript -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Algorithm Educational Section -->
+    <section class="educational-section glass-panel">
+      <h2 class="panel-title">
+        <svg class="icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5v-15z"/></svg>
+        THEORETICAL CORE: TOWER OF HANOI ALGORITHM
+      </h2>
+      
+      <div class="educational-grid">
+        <div class="edu-text">
+          <h3>Mathematical Foundation</h3>
+          <p>The Tower of Hanoi is a classical mathematical puzzle. In our automated parking environment, the puzzle is solved by deploying a recursive <strong>Divide and Conquer</strong> strategy.</p>
+          
+          <h4>The Recurrence Relation</h4>
+          <p>To transfer a stack of <em>n</em> cars from Tower A (source) to Tower C (target) using Tower B (auxiliary):</p>
+          <ol>
+            <li>Move the top <em>n - 1</em> cars from <strong>Tower A</strong> to <strong>Tower B</strong> using <strong>Tower C</strong> as a temporary holding bay.</li>
+            <li>Move the largest, heaviest car (the <em>n</em>-th car) directly from <strong>Tower A</strong> to <strong>Tower C</strong>.</li>
+            <li>Move the <em>n - 1</em> cars from <strong>Tower B</strong> to <strong>Tower C</strong> using <strong>Tower A</strong> as a temporary holding bay.</li>
+          </ol>
+          
+          <p>This recursive behavior yields the recurrence relation for the total moves: <em>T(n) = 2T(n - 1) + 1</em>. Solving this proves that the minimum moves required for a stack of <em>n</em> cars is exactly:</p>
+          <div class="math-callout monospace">T(n) = 2<sup>n</sup> - 1</div>
+        </div>
+
+        <div class="edu-code">
+          <h3>Recursive JavaScript Implementation</h3>
+          <div class="code-window">
+            <div class="code-window-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="file-name">hanoiSolver.js</span>
+            </div>
+            <pre class="monospace"><code><span class="keyword">function</span> <span class="function">solveHanoi</span>(n, source, target, auxiliary) {
+  <span class="comment">// Base Case: Only one car left to move</span>
+  <span class="keyword">if</span> (n === <span class="number">1</span>) {
+    <span class="function">moveCar</span>(source, target);
+    <span class="keyword">return</span>;
+  }
+
+  <span class="comment">// Step 1: Move top n-1 cars to temporary holding deck</span>
+  <span class="function">solveHanoi</span>(n - <span class="number">1</span>, source, auxiliary, target);
+
+  <span class="comment">// Step 2: Move the heaviest bottom car to exit bay</span>
+  <span class="function">moveCar</span>(source, target);
+
+  <span class="comment">// Step 3: Move n-1 cars from holding deck to exit bay</span>
+  <span class="function">solveHanoi</span>(n - 1, auxiliary, target, source);
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Operational Manual Modal -->
+  <div id="manual-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-container glass-panel">
+      <div class="modal-header">
+        <h3 id="modal-title">
+          <svg class="icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5v-15z"/>
+          </svg>
+          APEX RETRIEVAL OPERATING MANUAL
+        </h3>
+        <button id="btn-close-modal" class="close-btn" aria-label="Close manual">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h4>Mission Overview</h4>
+        <p>A VIP Golden Vehicle is parked at the absolute bottom of **Tower Alpha**. Because of dense garage architecture, it is blocked by support and escort vehicles stacked above it. You must retrieve the target car by moving it (and all supporting cars) to the Exit Bay located at **Tower Gamma**.</p>
+        
+        <h4>Core Operating Constraints (Tower of Hanoi Rules)</h4>
+        <ul>
+          <li><strong>Structural Integrity Law:</strong> Heavier cars are structurally wider and sturdier. A heavier/larger vehicle <em>must never</em> be parked on top of a lighter/smaller vehicle, or the lower vehicle will collapse.</li>
+          <li><strong>Elevator Limits:</strong> The automated overhead elevator crane has a carrying capacity of exactly <em>one</em> vehicle at a time.</li>
+          <li><strong>Autonomous Gantry Speed:</strong> In Auto-Solve mode, you can toggle speed factors between 0.5x (precision tracking) and 3.0x (overclocked throughput).</li>
+        </ul>
+
+        <h4>Interactive Operations</h4>
+        <ul>
+          <li><strong>Manual Click-to-Move:</strong> Select the source Tower to highlight the topmost vehicle, then select the target Tower. The elevator crane will automatically deploy, pick up the car, and deposit it at the destination.</li>
+          <li><strong>Drag-and-Drop:</strong> Directly drag vehicles from the top of one tower to another valid tower.</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-close-manual-ok" class="btn btn-primary">ACKNOWLEDGE SYSTEM PROTOCOLS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Completion / Victory Overlay -->
+  <div id="victory-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+    <div class="modal-container victory-container glass-panel animate-scale-up">
+      <div class="victory-header">
+        <div class="victory-icon-holder">
+          <svg class="victory-gold-car-svg" viewBox="0 0 100 50">
+            <!-- Customized Cyber Limo SVG -->
+            <path d="M10,25 Q15,10 40,10 L75,10 Q85,15 90,25 L92,30 C95,33 95,38 90,38 L10,38 C5,38 5,33 10,25 Z" fill="#ffaa00" filter="url(#gold-glow)" />
+            <circle cx="25" cy="38" r="8" fill="#111" stroke="#ffaa00" stroke-width="2" />
+            <circle cx="75" cy="38" r="8" fill="#111" stroke="#ffaa00" stroke-width="2" />
+            <path d="M35,15 L50,15 L50,22 L32,22 Z" fill="#333" />
+            <path d="M54,15 L70,15 L68,22 L54,22 Z" fill="#333" />
+            <defs>
+              <filter id="gold-glow">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+          </svg>
+        </div>
+        <h3 id="victory-title" class="glow-text-gold">VIP CAR RETRIEVED SECURELY!</h3>
+      </div>
+      <div class="modal-body text-center">
+        <p class="summary-paragraph">The APEX Autonomous Gantry has successfully evacuated the VIP Golden Vehicle from the storage depths to the Retrieval Bay.</p>
+        
+        <div class="victory-metrics">
+          <div class="v-metric">
+            <span class="vm-label">TIME ELAPSED</span>
+            <span id="victory-time" class="vm-value">00:42.15</span>
+          </div>
+          <div class="v-metric">
+            <span class="vm-label">TOTAL MOVES</span>
+            <span id="victory-moves" class="vm-value">15 / 15</span>
+          </div>
+          <div class="v-metric">
+            <span class="vm-label">OPERATING EFFICIENCY</span>
+            <span id="victory-efficiency" class="vm-value-highlight">100%</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer flex-center">
+        <button id="btn-victory-restart" class="btn btn-primary">DEPLOY NEW ASSIGNMENT</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
